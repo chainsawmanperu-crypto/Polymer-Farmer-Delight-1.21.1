@@ -24,11 +24,17 @@ public interface OverlayBlock extends FactoryBlock, PolymerTexturedBlock {
 
     @Override
     default BlockState getPolymerBlockState(BlockState state) {
+        if (Overlays.rawShapes()) {
+            return state;
+        }
         return this.fdPatch$overlay().getPolymerBlockState(state);
     }
 
     @Override
     default BlockState getPolymerBlockState(BlockState state, @Nullable ServerPlayerEntity player) {
+        if (Overlays.rawShapes()) {
+            return state;
+        }
         return this.fdPatch$overlay().getPolymerBlockState(state, player);
     }
 

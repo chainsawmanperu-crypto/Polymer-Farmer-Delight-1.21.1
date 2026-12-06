@@ -42,7 +42,27 @@ public final class Overlays {
     private static final Map<Block, FactoryBlock> BLOCKS = new IdentityHashMap<>();
     private static final Map<Item, ItemOverlay> ITEMS = new IdentityHashMap<>();
 
+    /**
+     * While true, {@link OverlayBlock} reports the block itself as its own "client" block. Polymer replaces the
+     * collision / outline shape of every PolymerBlock with the one of its client block, but while a block is being
+     * registered no overlay exists yet (so it would look like a barrier). {@link #registerBlock} needs the REAL shape.
+     */
+    private static final ThreadLocal<Boolean> RAW_SHAPES = ThreadLocal.withInitial(() -> false);
+
     private Overlays() {
+    }
+
+    public static boolean rawShapes() {
+        return RAW_SHAPES.get();
+    }
+
+    private static boolean hasNoCollision(Block block) {
+        RAW_SHAPES.set(true);
+        try {
+            return block.getDefaultState().getCollisionShape(EmptyBlockView.INSTANCE, BlockPos.ORIGIN).isEmpty();
+        } finally {
+            RAW_SHAPES.set(false);
+        }
     }
 
     public static FactoryBlock block(Block block) {
@@ -108,7 +128,7 @@ public final class Overlays {
             overlay = BaseFactoryBlock.VINE;
         } else if (block instanceof RiceBlock) {
             overlay = BaseFactoryBlock.KELP;
-        } else if (block.getDefaultState().getCollisionShape(EmptyBlockView.INSTANCE, BlockPos.ORIGIN).isEmpty()) {
+        } else if (hasNoCollision(block)) {
             overlay = BaseFactoryBlock.SAPLING;
         } else {
             overlay = block instanceof Waterloggable ? WaterloggableFactoryBlock.BARRIER : BaseFactoryBlock.BARRIER;
