@@ -3,6 +3,7 @@ package eu.pb4.farmersdelightpatch.mixin.mod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import eu.pb4.farmersdelightpatch.impl.RegistryHiding;
 import eu.pb4.farmersdelightpatch.impl.overlay.Overlays;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
@@ -37,6 +38,7 @@ import java.util.function.Supplier;
  *     <li>entity types, block entity types and data components are marked as server side only,</li>
  *     <li>particles are replaced with vanilla ones, menus are never registered (the UI is made with sgui),</li>
  *     <li>the creative tab becomes a Polymer item group.</li>
+ *     <li>and every registered object is hidden from Fabric's registry sync ({@link RegistryHiding}).</li>
  * </ul>
  */
 @Mixin(value = RegUtils.class, remap = false)
@@ -87,9 +89,12 @@ public abstract class RegUtilsMixin {
         } else if (registry == Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE) {
             PolymerComponent.registerEnchantmentEffectComponent((ComponentType<?>) value);
         } else if (registry == Registries.SOUND_EVENT) {
-            return PolymerSoundEvent.of(((SoundEvent) value).getId(), null);
+            value = PolymerSoundEvent.of(((SoundEvent) value).getId(), null);
         }
 
+        // Nothing of Farmer's Delight may show up in Fabric's registry sync, clients that do not have the mod
+        // would refuse to join ("Received N registry entries that are unknown to this client").
+        RegistryHiding.hide(registry, value);
         return value;
     }
 }
