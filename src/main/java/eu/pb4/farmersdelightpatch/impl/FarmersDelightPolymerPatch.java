@@ -33,6 +33,8 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
         GuiTextures.register();
         PolydexCompat.register();
 
+        AutoHostSetup.run();
+
         // Farmer's Delight is initialised before this mod (it is a dependency), so everything is registered by now.
         RegistryHiding.hideRemaining();
     }
