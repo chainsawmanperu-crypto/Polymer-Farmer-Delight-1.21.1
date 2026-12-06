@@ -11,10 +11,8 @@ import vectorwing.farmersdelight.common.item.*;
 @Mixin({
         ConsumableItem.class,
         CookingPotItem.class,
-        FoodItem.class,
         FuelBlockItem.class,
         FuelItem.class,
-        HandCookedItem.class,
         HorseFeedItem.class,
         KnifeItem.class,
         MushroomColonyItem.class,
