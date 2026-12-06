@@ -1,0 +1,46 @@
+Farmer's Delight Polymer Patch - backport for Minecraft 1.21.1 (Fabric)
+========================================================================
+
+This project is a derivative work. It contains code, structure, models, textures and
+ideas taken from, or written against, the following projects. All original copyright
+notices are kept and all original licenses are respected.
+
+1. Polymer Patch for Farmer's Delight  (original work being backported)
+   Source:    https://github.com/PolymerPorts/farmers-delight-patch
+   Author:    Patbox
+   License:   GNU Lesser General Public License v3.0 (see LICENSE)
+   Used for:  overall design of the patch, model/UI/resource generation logic, GUI
+              textures and sign model templates under
+              src/main/resources/assets/farmers-delight-patch/.
+   Changes:   rewritten for Minecraft 1.21.1 / Yarn mappings / Polymer 0.9.19 /
+              Farmer's Delight Refabricated 1.21.1-3.4.0. The Polymer "overlay" API,
+              polymer-resource-pack-extras and item model definitions used by the
+              original do not exist for 1.21.1 and were replaced by the code in
+              eu.pb4.farmersdelightpatch.impl.overlay and eu.pb4.farmersdelightpatch.mixin.
+
+2. Polymer, FactoryTools, sgui  (libraries, not modified)
+   Source:    https://github.com/Patbox/polymer
+              https://github.com/Patbox/factorytools
+              https://github.com/Patbox/sgui
+   Author:    Patbox
+   License:   GNU Lesser General Public License v3.0
+   Used as:   dependencies (FactoryTools and sgui are bundled with jar-in-jar, Polymer
+              is a separate mod).
+
+3. Farmer's Delight (Refabricated)  (the mod being patched, not bundled)
+   Source:    https://github.com/MehVahdJukaar/FarmersDelightRefabricated
+   Original:  Farmer's Delight by vectorwing and contributors,
+              https://github.com/vectorwing/FarmersDelight
+   License:   MIT License, Copyright (c) 2020 vectorwing
+   Used as:   a required dependency. Its jar is NOT redistributed by this project.
+              Its models, textures, sounds and language files are read at runtime from
+              the installed mod and copied into the generated resource pack, which is
+              the intended behaviour of a Polymer patch. Anyone distributing that
+              generated resource pack must keep the MIT notice of Farmer's Delight.
+
+4. Minecraft
+   Minecraft is a trademark of Mojang AB. This project is not affiliated with or
+   endorsed by Mojang, Microsoft, Patbox, vectorwing or MehVahdJukaar.
+
+The Gradle wrapper files (gradlew, gradlew.bat, gradle/wrapper/*) are provided by the
+Gradle project under the Apache License 2.0.

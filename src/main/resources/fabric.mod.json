@@ -1,0 +1,43 @@
+{
+	"schemaVersion": 1,
+	"id": "farmers-delight-polymer-patch",
+	"version": "${version}",
+	"name": "Polymer Patch for Farmer's Delight (1.21.1 backport)",
+	"description": "Makes Farmer's Delight: Refabricated fully server side, so vanilla clients can join without any mod. Backport for Minecraft 1.21.1 / Polymer 0.9.x of the original patch by Patbox.",
+	"authors": [
+		"Patbox"
+	],
+	"contributors": [
+		"1.21.1 / Polymer 0.9 backport"
+	],
+	"contact": {
+		"homepage": "https://pb4.eu",
+		"sources": "https://github.com/PolymerPorts/farmers-delight-patch"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/farmers-delight-patch/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch"
+		]
+	},
+	"mixins": [
+		"farmers-delight-polymer-patch.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"farmersdelight": "*",
+		"polymer-core": ">=0.9.0",
+		"polymer-blocks": ">=0.9.0",
+		"polymer-resource-pack": ">=0.9.0",
+		"polymer-virtual-entity": ">=0.9.0",
+		"polymer-registry-sync-manipulator": ">=0.9.0"
+	},
+	"suggests": {
+		"polymer-autohost": "*"
+	}
+}
